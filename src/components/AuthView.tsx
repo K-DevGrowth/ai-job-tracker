@@ -1,10 +1,12 @@
+"use client";
+
 import Link from "next/link";
 import {
   ArrowLeftIcon,
   ArrowRightIcon,
   BriefcaseIcon,
-  ShieldCheckIcon,
 } from "@/components/Icons";
+import { signInGoogle } from "@/lib/auth-client";
 
 interface AuthViewProps {
   mode: "login" | "signup";
@@ -155,8 +157,8 @@ export function AuthView({ mode }: AuthViewProps) {
               </div>
             </div>
 
-            <Link
-              href="/demo"
+            <button
+              onClick={signInGoogle}
               className="w-full py-2.5 px-4 bg-white hover:bg-slate-50 text-slate-700 text-sm font-medium border border-slate-200 rounded-xl transition flex items-center justify-center gap-2.5 shadow-2xs"
             >
               <svg className="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
@@ -178,7 +180,7 @@ export function AuthView({ mode }: AuthViewProps) {
                 />
               </svg>
               <span>Tiếp tục với Google (Better Auth)</span>
-            </Link>
+            </button>
           </div>
         </div>
       </div>
