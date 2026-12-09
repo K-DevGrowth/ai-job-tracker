@@ -6,14 +6,51 @@ import {
   ArrowRightIcon,
   BriefcaseIcon,
 } from "@/components/Icons";
-import { signInGoogle } from "@/lib/auth-client";
+import { authClient, signInGoogle } from "@/lib/auth-client";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 interface AuthViewProps {
   mode: "login" | "signup";
 }
 
 export function AuthView({ mode }: AuthViewProps) {
+  const router = useRouter();
+  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+
   const isSignup = mode === "signup";
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    setLoading(true);
+    setError(null);
+
+    try {
+      let result;
+      if (isSignup) {
+        result = await authClient.signUp.email({
+          email: formData.get("email") as string,
+          password: formData.get("password") as string,
+          name: formData.get("name") as string,
+        });
+      } else {
+        result = await authClient.signIn.email({
+          email: formData.get("email") as string,
+          password: formData.get("password") as string,
+        });
+      }
+
+      if (error) {
+        setError((result?.error && result.error.message) ?? "Error");
+        return;
+      }
+      router.push("/dashboard");
+    } finally {
+      setLoading(false);
+    }
+  }
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-slate-50 via-indigo-50/40 to-slate-100 px-4 py-8">
@@ -84,7 +121,7 @@ export function AuthView({ mode }: AuthViewProps) {
               </Link>
             </div>
 
-            <form className="space-y-4">
+            <form className="space-y-4" onSubmit={handleSubmit}>
               {isSignup && (
                 <div>
                   <label
@@ -96,6 +133,7 @@ export function AuthView({ mode }: AuthViewProps) {
                   <input
                     id="auth-name"
                     type="text"
+                    name="name"
                     defaultValue=""
                     placeholder="Nguyễn Minh Anh"
                     className="w-full px-3.5 py-2.5 text-sm bg-slate-50/70 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition"
@@ -112,8 +150,8 @@ export function AuthView({ mode }: AuthViewProps) {
                 </label>
                 <input
                   id="auth-email"
+                  name="email"
                   type="email"
-                  defaultValue="minhanh.dev@gmail.com"
                   placeholder="ban@example.com"
                   className="w-full px-3.5 py-2.5 text-sm bg-slate-50/70 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition"
                 />
@@ -128,22 +166,28 @@ export function AuthView({ mode }: AuthViewProps) {
                 </label>
                 <input
                   id="auth-password"
+                  name="password"
                   type="password"
-                  defaultValue="••••••••"
                   placeholder="Tối thiểu 8 ký tự"
                   className="w-full px-3.5 py-2.5 text-sm bg-slate-50/70 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition"
                 />
               </div>
+              {error && <p className="text-red-500 text-sm">{error}</p>}
 
-              <Link
-                href="/demo"
-                className="w-full py-2.5 px-4 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-xl shadow-sm shadow-indigo-600/20 transition flex items-center justify-center gap-2"
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full py-2.5 px-4 bg-indigo-600 hover:bg-indigo-700 disabled:bg-gray-500 text-white text-sm font-semibold rounded-xl shadow-sm shadow-indigo-600/20 transition flex items-center justify-center gap-2"
               >
                 <span>
-                  {isSignup ? "Tạo tài khoản mới" : "Đăng nhập bằng Email"}
+                  {isSignup
+                    ? loading
+                      ? "Đang tạo..."
+                      : "Tạo tài khoản mới"
+                    : "Đăng nhập bằng Email"}
                 </span>
                 <ArrowRightIcon className="w-4 h-4" />
-              </Link>
+              </button>
             </form>
 
             <div className="relative my-5">

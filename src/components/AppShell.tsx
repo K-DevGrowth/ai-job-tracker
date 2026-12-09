@@ -23,7 +23,7 @@ interface AppShellProps {
 export function AppShell({ activeNav, children }: AppShellProps) {
   const quotaPct = Math.min(
     100,
-    Math.round((DEMO_AI_USAGE.used / DEMO_AI_USAGE.limit) * 100)
+    Math.round((DEMO_AI_USAGE.used / DEMO_AI_USAGE.limit) * 100),
   );
 
   return (
@@ -71,12 +71,6 @@ export function AppShell({ activeNav, children }: AppShellProps) {
             }`}
           >
             Hồ sơ &amp; Kỹ năng
-          </Link>
-          <Link
-            href="/"
-            className="px-3 py-1.5 rounded-lg font-medium text-slate-600 hover:bg-slate-100 whitespace-nowrap transition"
-          >
-            Trang giới thiệu
           </Link>
           <Link
             href="/login"
@@ -131,22 +125,6 @@ export function AppShell({ activeNav, children }: AppShellProps) {
           >
             <UserCheckIcon className="w-4 h-4" />
             <span>Hồ sơ &amp; Kỹ năng</span>
-          </Link>
-
-          <Link
-            href="/"
-            className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition"
-          >
-            <HomeIcon className="w-4 h-4" />
-            <span>Trang giới thiệu (Hero)</span>
-          </Link>
-
-          <Link
-            href="/login"
-            className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition"
-          >
-            <LogOutIcon className="w-4 h-4" />
-            <span>Màn hình Đăng nhập</span>
           </Link>
         </nav>
 
