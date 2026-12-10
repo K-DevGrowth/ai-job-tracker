@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
-import { AuthView } from "@/components/AuthView";
+import { LoginForm } from "@/components/login-form"
 
-export const metadata: Metadata = {
-  title: "Đăng nhập — JobTrack AI",
-  description: "Đăng nhập tài khoản JobTrack AI.",
-};
-
-export default function LoginPage() {
-  return <AuthView mode="login" />;
+export default function Page() {
+  return (
+    <div className="flex min-h-svh w-full items-center justify-center p-6 md:p-10">
+      <div className="w-full max-w-sm">
+        <LoginForm />
+      </div>
+    </div>
+  )
 }

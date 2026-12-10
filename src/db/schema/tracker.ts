@@ -180,6 +180,13 @@ export const aiGenerations = pgTable(
   ],
 );
 
+export type UserSettings = typeof userSettings.$inferSelect;
+export type NewUserSettings = typeof userSettings.$inferInsert;
 export type Application = typeof applications.$inferSelect;
 export type NewApplication = typeof applications.$inferInsert;
-export type ApplicationStatus = (typeof applicationStatus.enumValues)[number];
+export type ApplicationStatusHistory =
+  typeof applicationStatusHistory.$inferSelect;
+export type NewApplicationStatusHistory =
+  typeof applicationStatusHistory.$inferInsert;
+export type AiGeneration = typeof aiGenerations.$inferSelect;
+export type NewAiGeneration = typeof aiGenerations.$inferInsert;

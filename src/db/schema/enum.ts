@@ -22,3 +22,12 @@ export const statusChangeSource = pgEnum("status_change_source", [
 ]);
 export const aiKind = pgEnum("ai_kind", ["jd_extract"]); // P1 thêm: cv_match, cover_letter...
 export const aiStatus = pgEnum("ai_status", ["succeeded", "failed"]);
+
+export type ApplicationStatus = (typeof applicationStatus.enumValues)[number];
+export type WorkMode = (typeof workMode.enumValues)[number];
+export type Priority = (typeof priority.enumValues)[number];
+export type SalaryPeriod = (typeof salaryPeriod.enumValues)[number];
+export type StatusChangeSource =
+  (typeof statusChangeSource.enumValues)[number];
+export type AiKind = (typeof aiKind.enumValues)[number];
+export type AiStatus = (typeof aiStatus.enumValues)[number];

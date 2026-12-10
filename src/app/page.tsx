@@ -9,7 +9,7 @@ import {
   ShieldCheckIcon,
   SparklesIcon,
   TargetIcon,
-} from "@/components/Icons";
+} from "lucide-react";
 
 export default function HomePage() {
   return (
@@ -34,7 +34,7 @@ export default function HomePage() {
               Đăng nhập
             </Link>
             <Link
-              href="/demo"
+              href="/dashboard"
               className="px-4 py-2 text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl shadow-sm transition"
             >
               Dùng thử Demo
@@ -66,7 +66,7 @@ export default function HomePage() {
 
             <div className="flex flex-col sm:flex-row gap-3 pt-1">
               <Link
-                href="/demo"
+                href="/dashboard"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-xl shadow-md shadow-indigo-600/20 transition"
               >
                 <span>Dùng thử tài khoản Demo</span>
@@ -307,7 +307,7 @@ export default function HomePage() {
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
           <span>JobTrack AI</span>
           <Link
-            href="/demo"
+            href="/dashboard"
             className="font-semibold text-indigo-600 hover:text-indigo-800 transition"
           >
             Mở ngay bảng Kanban Demo →
