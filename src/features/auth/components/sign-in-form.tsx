@@ -18,8 +18,9 @@ import {
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, type SubmitEvent } from "react";
 import { authClient } from "@/lib/auth-client";
+import { GoogleSignInButton } from "./google-sign-in-button";
 
 export function SignInForm() {
   const router = useRouter();
@@ -80,6 +81,7 @@ export function SignInForm() {
               <Button type="submit" disabled={isSubmitting}>
                 {isSubmitting ? "Đang đăng nhập..." : "Đăng nhập"}
               </Button>
+              <GoogleSignInButton />
               <FieldDescription className="text-center">
                 Chưa có tài khoản? <Link href="/sign-up">Đăng ký</Link>
               </FieldDescription>
