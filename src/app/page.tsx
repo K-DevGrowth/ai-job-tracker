@@ -78,14 +78,8 @@ export default function HomePage() {
             JobTrack AI
           </Link>
           <nav className="flex items-center gap-2">
-            <Link
-              href="/sign-in"
-              className={buttonVariants({ variant: "ghost" })}
-            >
-              Đăng nhập
-            </Link>
             <Link href="/dashboard" className={buttonVariants()}>
-              Dùng thử demo
+              Vào ứng dụng
             </Link>
           </nav>
         </div>
