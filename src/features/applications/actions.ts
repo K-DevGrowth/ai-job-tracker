@@ -1,0 +1,49 @@
+"use server";
+
+import { requireUser } from "@/lib/session";
+import { createApplicationSchema } from "./schema";
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { db } from "@/db";
+import { application, applicationEvent } from "@/db/schema";
+import z from "zod";
+
+export type CreateApplicationState = {
+  fieldErrors?: Record<string, string[] | undefined>;
+  values?: Record<string, string>;
+};
+
+export async function createApplication(
+  _prevState: CreateApplicationState,
+  formData: FormData,
+): Promise<CreateApplicationState> {
+  const user = await requireUser();
+  const values = Object.fromEntries(formData) as Record<string, string>;
+  const result = createApplicationSchema.safeParse(values);
+
+  if (!result.success) {
+    return { fieldErrors: z.flattenError(result.error).fieldErrors, values };
+  }
+
+  await db.transaction(async (tx) => {
+    const [created] = await tx
+      .insert(application)
+      .values({
+        ...result.data,
+        userId: user.id,
+        position: Date.now(),
+        appliedAt: result.data.status === "applied" ? new Date() : null,
+      })
+      .returning({ id: application.id });
+
+    await tx.insert(applicationEvent).values({
+      applicationId: created.id,
+      userId: user.id,
+      type: "created",
+      toStatus: result.data.status,
+    });
+  });
+
+  revalidatePath("/dashboard");
+  redirect("/dashboard");
+}

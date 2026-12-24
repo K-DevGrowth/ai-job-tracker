@@ -7,6 +7,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { requireUser } from "@/lib/session";
+import Link from "next/link";
 import { Suspense } from "react";
 
 export default function DashboardPage() {
@@ -32,9 +33,7 @@ async function ApplicationList() {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <Button type="button" disabled>
-          Thêm đơn ứng tuyển
-        </Button>
+        <Link href="/dashboard/applications/new">Thêm đơn ứng tuyển</Link>
       </CardContent>
     </Card>
   );
