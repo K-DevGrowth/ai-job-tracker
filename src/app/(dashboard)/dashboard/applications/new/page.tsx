@@ -1,6 +1,7 @@
 import Link from "next/link";
 import ApplicationForm from "@/features/applications/components/application-form";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { getApplications } from "@/features/applications/queries";
 
 export default function ApplicationFormPage() {
   return (
