@@ -17,6 +17,7 @@ export default function ApplicationCard({
           <h3 className="text-sm font-medium">
             <Link
               href={`/dashboard/applications/${application.id}`}
+              prefetch={false}
               className="hover:underline"
             >
               {application.company}

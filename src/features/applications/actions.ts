@@ -141,7 +141,7 @@ export async function moveApplication(id: string, toStatus: string) {
     await tx.insert(applicationEvent).values({
       applicationId: current.id,
       userId: user.id,
-      type: "created",
+      type: "status_changed",
       fromStatus: current.status,
       toStatus: status.data,
     });
