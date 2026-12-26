@@ -1,7 +1,14 @@
 import Link from "next/link";
 import ApplicationForm from "@/features/applications/components/application-form";
+import { Suspense } from "react";
+import { getApplicationById } from "@/features/applications/queries";
+import { notFound } from "next/navigation";
 
-export default function EditApplicationPage() {
+export default function EditApplicationPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
   return (
     <div className="mx-auto max-w-xl space-y-6">
       <Link
@@ -13,10 +20,23 @@ export default function EditApplicationPage() {
       <h1 className="text-2xl font-semibold tracking-tight">
         Sửa đơn ứng tuyển
       </h1>
-      {/* TODO: bỏ fieldset sau khi form biết cập nhật. Hiện khóa lại để không tạo đơn trùng */}
-      <fieldset disabled>
-        <ApplicationForm />
-      </fieldset>
+      <Suspense
+        fallback={<div className="text-muted-foreground">Đang tải...</div>}
+      >
+        <EditApplication params={params} />
+      </Suspense>
     </div>
   );
+}
+
+async function EditApplication({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  const application = await getApplicationById(id);
+  if (!application) notFound();
+
+  return <ApplicationForm application={application} />;
 }

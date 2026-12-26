@@ -14,11 +14,20 @@ import {
   NativeSelectOption,
 } from "@/components/ui/native-select";
 import { Textarea } from "@/components/ui/textarea";
-import { createApplication } from "../actions";
+import { createApplication, updateApplication } from "../actions";
 import { statusLabels, statusValues } from "../schema";
+import type { getApplicationById } from "../queries";
 
-export default function ApplicationForm() {
-  const [state, formAction, isPending] = useActionState(createApplication, {});
+type ApplicationFormProps = {
+  application?: Awaited<ReturnType<typeof getApplicationById>>;
+};
+
+export default function ApplicationForm({ application }: ApplicationFormProps) {
+  const action = application
+    ? updateApplication.bind(null, application.id)
+    : createApplication;
+
+  const [state, formAction, isPending] = useActionState(action, {});
   const { fieldErrors, values } = state;
 
   return (
@@ -30,7 +39,7 @@ export default function ApplicationForm() {
             id="company"
             name="company"
             type="text"
-            defaultValue={values?.company}
+            defaultValue={values?.company ?? application?.company}
             aria-invalid={!!fieldErrors?.company}
             required
           />
@@ -43,7 +52,7 @@ export default function ApplicationForm() {
             id="role"
             name="role"
             type="text"
-            defaultValue={values?.role}
+            defaultValue={values?.role ?? application?.role}
             aria-invalid={!!fieldErrors?.role}
             required
           />
@@ -56,7 +65,7 @@ export default function ApplicationForm() {
             key={values?.status}
             id="status"
             name="status"
-            defaultValue={values?.status ?? "saved"}
+            defaultValue={values?.status ?? application?.status ?? "saved"}
             aria-invalid={!!fieldErrors?.status}
           >
             {statusValues.map((status) => (
@@ -74,7 +83,7 @@ export default function ApplicationForm() {
             id="jobUrl"
             name="jobUrl"
             type="url"
-            defaultValue={values?.jobUrl}
+            defaultValue={values?.jobUrl ?? application?.jobUrl ?? ""}
             aria-invalid={!!fieldErrors?.jobUrl}
           />
           <FieldError>{fieldErrors?.jobUrl?.[0]}</FieldError>
@@ -85,7 +94,7 @@ export default function ApplicationForm() {
           <Input
             id="location"
             name="location"
-            defaultValue={values?.location}
+            defaultValue={values?.location ?? application?.location ?? ""}
             aria-invalid={!!fieldErrors?.location}
           />
           <FieldError>{fieldErrors?.location?.[0]}</FieldError>
@@ -97,7 +106,7 @@ export default function ApplicationForm() {
             id="jdText"
             name="jdText"
             rows={8}
-            defaultValue={values?.jdText}
+            defaultValue={values?.jdText ?? application?.jdText ?? ""}
             aria-invalid={!!fieldErrors?.jdText}
           />
           <FieldError>{fieldErrors?.jdText?.[0]}</FieldError>
@@ -105,7 +114,11 @@ export default function ApplicationForm() {
 
         <Field>
           <Button type="submit" disabled={isPending}>
-            {isPending ? "Đang thêm..." : "Thêm đơn ứng tuyển"}
+            {isPending
+              ? "Đang lưu..."
+              : application
+                ? "Lưu thay đổi"
+                : "Thêm đơn ứng tuyển"}
           </Button>
         </Field>
       </FieldGroup>

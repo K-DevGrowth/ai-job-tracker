@@ -8,6 +8,7 @@ export async function getApplications() {
   return await db.query.application.findMany({
     where: { userId: user.id },
     orderBy: { position: "asc" },
+    columns: { jdText: false },
   });
 }
 

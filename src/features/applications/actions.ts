@@ -49,6 +49,56 @@ export async function createApplication(
   redirect("/dashboard");
 }
 
+export async function updateApplication(
+  id: string,
+  _prevState: CreateApplicationState,
+  formData: FormData,
+): Promise<CreateApplicationState> {
+  const user = await requireUser();
+  if (!z.uuid().safeParse(id).success) return {};
+  
+  const values = Object.fromEntries(formData) as Record<string, string>;
+  const result = createApplicationSchema.safeParse(values);
+
+  if (!result.success) {
+    return { fieldErrors: z.flattenError(result.error).fieldErrors, values };
+  }
+
+  await db.transaction(async (tx) => {
+    const owned = and(eq(application.id, id), eq(application.userId, user.id));
+
+    const [current] = await tx
+      .select()
+      .from(application)
+      .where(owned)
+      .for("update");
+    if (!current) return;
+
+    await tx
+      .update(application)
+      .set({
+        ...result.data,
+        appliedAt:
+          current.appliedAt ??
+          (result.data.status === "applied" ? new Date() : null),
+      })
+      .where(owned);
+
+    if (current.status !== result.data.status) {
+      await tx.insert(applicationEvent).values({
+        applicationId: current.id,
+        userId: user.id,
+        type: "status_changed",
+        fromStatus: current.status,
+        toStatus: result.data.status,
+      });
+    }
+  });
+
+  revalidatePath("/dashboard");
+  redirect("/dashboard");
+}
+
 export async function deleteApplication(id: string) {
   const user = await requireUser();
 
