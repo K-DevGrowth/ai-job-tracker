@@ -12,6 +12,10 @@ export async function getApplications() {
   });
 }
 
+export type ApplicationListItem = Awaited<
+  ReturnType<typeof getApplications>
+>[number];
+
 export async function getApplicationById(id: string) {
   const user = await requireUser();
 

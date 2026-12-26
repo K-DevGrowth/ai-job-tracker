@@ -1,7 +1,7 @@
 import type { applicationStatus } from "@/db/schema";
 import z from "zod";
 
-type ApplicationStatus = (typeof applicationStatus.enumValues)[number];
+export type ApplicationStatus = (typeof applicationStatus.enumValues)[number];
 
 export const statusLabels: Record<ApplicationStatus, string> = {
   saved: "Đã lưu",
