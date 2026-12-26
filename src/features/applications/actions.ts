@@ -7,6 +7,7 @@ import { redirect } from "next/navigation";
 import { db } from "@/db";
 import { application, applicationEvent } from "@/db/schema";
 import z from "zod";
+import { and, eq } from "drizzle-orm";
 
 export type CreateApplicationState = {
   fieldErrors?: Record<string, string[] | undefined>;
@@ -43,6 +44,19 @@ export async function createApplication(
       toStatus: result.data.status,
     });
   });
+
+  revalidatePath("/dashboard");
+  redirect("/dashboard");
+}
+
+export async function deleteApplication(id: string) {
+  const user = await requireUser();
+
+  if (!z.uuid().safeParse(id).success) return;
+
+  await db
+    .delete(application)
+    .where(and(eq(application.id, id), eq(application.userId, user.id)));
 
   revalidatePath("/dashboard");
   redirect("/dashboard");

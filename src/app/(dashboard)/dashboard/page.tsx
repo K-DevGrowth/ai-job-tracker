@@ -1,7 +1,6 @@
 import { buttonVariants } from "@/components/ui/button";
 import { ApplicationBoard } from "@/features/applications/components/application-board";
 import { getApplications } from "@/features/applications/queries";
-import { requireUser } from "@/lib/session";
 import Link from "next/link";
 import { Suspense } from "react";
 
@@ -22,8 +21,7 @@ export default function DashboardPage() {
 }
 
 async function ApplicationList() {
-  const user = await requireUser();
-  const applications = await getApplications(user.id);
+  const applications = await getApplications();
 
   return <ApplicationBoard applications={applications} />;
 }

@@ -1,6 +1,7 @@
 import { ExternalLinkIcon, MapPinIcon } from "lucide-react";
 import { statusLabels, statusValues } from "../schema";
 import type { getApplications } from "../queries";
+import Link from "next/link";
 
 type ApplicationBoardProps = {
   applications: Awaited<ReturnType<typeof getApplications>>;
@@ -38,7 +39,14 @@ export function ApplicationBoard({ applications }: ApplicationBoardProps) {
                 className="space-y-2 rounded-md border bg-card p-3"
               >
                 <div>
-                  <h3 className="text-sm font-medium">{application.company}</h3>
+                  <h3 className="text-sm font-medium">
+                    <Link
+                      href={`/dashboard/applications/${application.id}`}
+                      className="hover:underline"
+                    >
+                      {application.company}
+                    </Link>
+                  </h3>
                   <p className="text-sm text-muted-foreground">
                     {application.role}
                   </p>

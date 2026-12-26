@@ -1,8 +1,22 @@
 import { db } from "@/db";
+import { requireUser } from "@/lib/session";
+import z from "zod";
 
-export async function getApplications(userId: string) {
+export async function getApplications() {
+  const user = await requireUser();
+
   return await db.query.application.findMany({
-    where: { userId },
+    where: { userId: user.id },
     orderBy: { position: "asc" },
+  });
+}
+
+export async function getApplicationById(id: string) {
+  const user = await requireUser();
+
+  if (!z.uuid().safeParse(id).success) return;
+
+  return await db.query.application.findFirst({
+    where: { userId: user.id, id },
   });
 }
